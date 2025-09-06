@@ -8,7 +8,7 @@ pip install pycryptodome
 ```
 ## Usage
 ```
-usage: why.py [-h] [-e] input_file output_file
+usage: python xenoverse2_ps4_decrypt.py [-h] [-e] input_file output_file
 
 Tool to decrypt and encrypt DRAGON BALL XENOVERSE 2 saves from the PS4 (mounted save)
 positional arguments:
