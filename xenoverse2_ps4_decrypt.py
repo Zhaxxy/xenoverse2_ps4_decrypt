@@ -146,13 +146,13 @@ def encrypt_xenoverse2_ps4(dec_save: BinaryIO, enc_save_output: BinaryIO, *, cal
         checking_dec_save_og_size_minus_1 = dec_save.tell() - 1
         dec_save.seek(0)
         checking_dec_save = bytearray(dec_save.read(checking_dec_save_og_size_minus_1) + b'\x00')
-        
+
         check8 = _second_checksum8(checking_dec_save)
-        
+
         temp_enc_save = BytesIO()
         encrypt_xenoverse2_ps4(dec_save,temp_enc_save,calc_second_checkum_things=False)
         check2 = _second_checksum2(temp_enc_save.getvalue())
-        
+
         check3 = _second_checksum3(checking_dec_save)
         check4 = _second_checksum4(checking_dec_save)
         check5 = _second_checksum5(checking_dec_save)
@@ -166,10 +166,10 @@ def encrypt_xenoverse2_ps4(dec_save: BinaryIO, enc_save_output: BinaryIO, *, cal
         checking_dec_save[0x19] = check3
         checking_dec_save[0x1B] = check2
         checking_dec_save[0x1A] = check8
-        
+
         check1 = _second_checksum1(checking_dec_save)
         checking_dec_save[0x14] = check1
-        
+
         dec_save = BytesIO(checking_dec_save)
 
 
